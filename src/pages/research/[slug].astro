@@ -2,12 +2,12 @@
 import type {GetStaticPaths} from 'astro';
 import AcademicLayout from '../../layouts/AcademicLayout.astro';
 import {researchItems,researchTypeLabel,researchLinkLabel,type ResearchItem,type ResearchLink} from '../../data/research';
-import {site,url} from '../../data/site';
+import {url} from '../../data/site';
 export const getStaticPaths=(()=>researchItems.map(item=>({params:{slug:item.slug},props:{item}}))) satisfies GetStaticPaths;
 interface Props {item:ResearchItem}
 const {item}=Astro.props;
 ---
-<AcademicLayout title={`${item.title} — ${site.name}`} description={item.summary}>
+<AcademicLayout title={`${item.title}`} description={item.summary}>
   <Fragment slot="head">
     {item.type==='paper'&&<>
       <meta name="citation_title" content={item.title} />

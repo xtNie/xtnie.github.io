@@ -1,0 +1,6 @@
+---
+import { url } from '../data/site';
+interface Props { scene: 'ridges' | 'strings' | 'orbits' }
+const { scene } = Astro.props;
+---
+<img class="illustration" src={url('art/' + scene + '.svg')} width="500" height="300" alt="" />

@@ -1,6 +1,6 @@
 # Maintaining the personal website
 
-The root homepage `/` uses the independent academic layout. The personal blog at `/personal/` presents writing and photography. The former `/research/` address redirects to `/`; research detail routes stay at `/research/<slug>/`. Public content should describe real work and verified biographical details. Missing information is omitted; the site does not generate publications, achievements, affiliations, or research interests.
+The root homepage `/` is the research page. The personal blog at `/personal/` includes music and recent writing. The former `/research/` address redirects to `/`; research detail routes stay at `/research/<slug>/`. Public content should describe real work and verified biographical details. Missing information is omitted; the site does not generate publications, achievements, affiliations, or research interests.
 
 ## Research and projects
 
@@ -47,10 +47,6 @@ tags:
 Write the essay below the closing `---`. Use the actual publication date rather than the example date above. When it is ready to publish, remove `draft: true` or change it to the unquoted boolean `false`. The flag must be a YAML boolean: the quoted string `"true"` does not hide an article. The original example article is retained as a draft. Markdown headings, paragraphs, lists, code, links, and images are rendered by Astro. Published writing appears at `/writing/`, and the loader derives an article route at `/p/<folder>/<filename>/`.
 
 Use `draft: true` for unfinished essays that may be stored in the repository. It is a publishing flag, not access control: source files in a public GitHub repository remain publicly readable. Keep private notes and confidential material outside the repository. Avoid filenames that differ only in capitalization, since article slugs are lowercased.
-
-## Photographs
-
-See [PHOTOS.md](PHOTOS.md) for the local import workflow, manifest format, and optional future R2 / AfterFrame integration. Photographs live in the dedicated gallery. The personal home page includes a small preview, with any sample photographs explicitly credited. The academic homepage does not include photography.
 
 ## Check an update
 

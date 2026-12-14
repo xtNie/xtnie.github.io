@@ -1,14 +1,13 @@
 ---
 import '../styles/global.css';
 import { site, url } from '../data/site';
-interface Props { title?: string; description?: string; active?: string; wide?: boolean }
-const { title, description = site.description, active = 'home', wide = false } = Astro.props;
+interface Props { title?: string; description?: string; active?: string }
+const { title, description = site.description, active = 'home' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const links = [
   { key: 'research', label: 'Research', path: '' },
   { key: 'writing', label: 'Writing', path: 'writing/' },
-  { key: 'photography', label: 'Photography', path: 'photography/' },
-  { key: 'about', label: 'About', path: 'about/' },
+  { key: 'personal', label: 'Personal', path: 'personal/' },
 ];
 ---
 <!doctype html>
@@ -30,16 +29,16 @@ const links = [
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class:list={['site-header', { wide }]}>
-      <a class="wordmark" href={url('personal/')} aria-label="Sutton — personal home">Sutton</a>
+    <header class="site-header">
+      <a class="wordmark" href={url()} aria-label="Xiangtong Nie — home">XN<span>.</span></a>
       <nav class="main-nav" aria-label="Main navigation">
         {links.map(link => <a href={url(link.path)} aria-current={active === link.key ? 'page' : undefined}>{link.label}</a>)}
       </nav>
     </header>
-    <main id="main" class:list={{ wide }}><slot /></main>
-    <footer class:list={['site-footer', { wide }]}>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
       <span>© {new Date().getFullYear()} {site.name}</span>
-      <div class="footer-links"><a href={`mailto:${site.email}`}>Email</a><a href={site.github} target="_blank" rel="noreferrer">GitHub</a></div>
+      <span>Inspired by <a href="https://w-r-s.github.io/">Rongsheng Wang</a> · <a href="https://github.com/w-r-s/w-r-s.github.io">Original source</a></span>
     </footer>
   </body>
 </html>
