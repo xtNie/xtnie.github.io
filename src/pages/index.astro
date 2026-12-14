@@ -1,4 +1,6 @@
 ---
+import MeetMe from '../components/MeetMe.astro';
+import Illustration from '../components/Illustration.astro';
 import AcademicLayout from '../layouts/AcademicLayout.astro';
 import {researchItems,researchLinkLabel,type ResearchLink} from '../data/research';
 import {site,url} from '../data/site';
@@ -8,14 +10,29 @@ const groups=[
 ].filter(group=>group.items.length>0);
 ---
 <AcademicLayout>
-  <header class="academic-profile">
-    <h1>Xiangtong Nie</h1>
-    <p>I am currently at the University of Chinese Academy of Sciences (UCAS). Previously, I studied Intelligent Science and Technology at Shanghai University.</p>
-    <p class="academic-contact"><a href={`mailto:${site.email}`}>Email</a><span aria-hidden="true">/</span><a href={site.github}>GitHub</a><span aria-hidden="true">/</span><a href={url('personal/')}>Personal website</a></p>
+  <header class="intro">
+    <div>
+      <h1>{site.name}</h1>
+      <p>{site.affiliation}</p>
+      <div class="contacts">
+        <a href={`mailto:${site.email}`}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email
+        </a>
+        <a href={site.github}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21v-3c-4 1-4-2-6-2.5M15 21v-3.4a3 3 0 0 0-.8-2.2c3.4-.4 6-1.8 6-6a5.1 5.1 0 0 0-1.5-3.7 5 5 0 0 0-.2-3.5S17 2 14.8 3.6a14 14 0 0 0-5.6 0C7 2 5.5 2.2 5.5 2.2a5 5 0 0 0-.2 3.5 5.1 5.1 0 0 0-1.5 3.7c0 4.2 2.6 5.6 6 6a3 3 0 0 0-.8 2.2V21"/></svg>GitHub
+        </a>
+      </div>
+      <MeetMe />
+    </div>
+    <Illustration scene="ridges" />
   </header>
-  <section class="research-introduction" aria-labelledby="research-heading">
-    <h2 id="research-heading">Research</h2>
-    <p>I am interested in artificial intelligence and its applications in industrial settings.</p>
+  <section class="fact">
+    <h2>Research interests</h2>
+    <p>I’m interested in how artificial intelligence can be applied in industrial settings.</p>
+  </section>
+  <section class="fact">
+    <h2>Background</h2>
+    <p>I studied Intelligent Science and Technology at Shanghai&nbsp;University.</p>
   </section>
   {groups.map(group=><section aria-labelledby={`${group.title.toLowerCase()}-heading`}>
     <h2 id={`${group.title.toLowerCase()}-heading`}>{group.title}</h2>

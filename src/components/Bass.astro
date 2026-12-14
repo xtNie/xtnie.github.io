@@ -1,0 +1,67 @@
+---
+const notes = [
+  ['G', 98], ['D', 73.416], ['A', 55], ['E', 41.203],
+];
+---
+<section id="bass" hidden aria-labelledby="bass-title">
+  <div>
+    <h2 id="bass-title">Four strings</h2>
+    <p>Tap a string to hear its open note.</p>
+  </div>
+  <div>
+    {notes.map(([note, frequency], index) => (
+      <button type="button" aria-label={`Play ${note} string`} data-hz={frequency}>
+        {note}
+        <svg viewBox="0 0 500 24" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 12 Q250 12 500 12" stroke-width={1 + index * 0.7} />
+        </svg>
+      </button>
+    ))}
+  </div>
+</section>
+<script>
+  const bass = document.querySelector<HTMLElement>('#bass')!;
+  if (window.AudioContext) {
+    bass.hidden = false;
+    let audio: AudioContext;
+    for (const string of bass.querySelectorAll('button')) {
+      const wire = string.querySelector('path')!;
+      let frame = 0;
+      string.onclick = async () => {
+        audio ??= new AudioContext();
+        await audio.resume();
+        const time = audio.currentTime;
+        // Higher harmonics fade first, leaving the low fundamental ringing.
+        [0.13, 0.085, 0.045, 0.022, 0.012].forEach((level, i) => {
+          const osc = audio.createOscillator();
+          const amp = audio.createGain();
+          osc.frequency.value = Number(string.dataset.hz) * (i + 1);
+          amp.gain.setValueAtTime(0, time);
+          amp.gain.linearRampToValueAtTime(level, time + 0.008);
+          amp.gain.exponentialRampToValueAtTime(0.0001, time + 2 / Math.sqrt(i + 1));
+          osc.connect(amp).connect(audio.destination);
+          osc.start(time);
+          osc.stop(time + 2);
+        });
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        cancelAnimationFrame(frame);
+        const start = performance.now();
+        function vibrate(now: number) {
+          const t = (now - start) / 1000;
+          const offset = t < 1 ? 21 * Math.exp(-5 * t) * Math.sin(60 * t) : 0;
+          wire.setAttribute('d', `M0 12 Q250 ${12 + offset} 500 12`);
+          if (t < 1) frame = requestAnimationFrame(vibrate);
+        }
+        frame = requestAnimationFrame(vibrate);
+      };
+    }
+  }
+</script>
+<style>
+  section { display:grid; grid-template-columns:1fr 1.08fr; padding:32px 0; gap:20px; border-top:1px solid var(--line); }
+  p { margin-top:8px; font-size:15px; color:var(--muted); }
+  button { display:grid; grid-template-columns:24px 1fr; gap:12px; align-items:center; width:100%; height:44px; padding:0; font-size:14px; color:var(--accent); }
+  svg { width:100%; height:24px; stroke:currentColor; fill:none; }
+  button:hover, button:active { color:#cd502a; }
+  @media (max-width:700px) { section { grid-template-columns:1fr; } }
+</style>
